@@ -67,7 +67,7 @@ dependencies = [
     "cachetools>=5.5.1",
     "django-allauth>=65.14.1",  # https://django-allauth.readthedocs.io/en/latest/configuration.html
     # "socks5man @ git+https://github.com/CAPESandbox/socks5man.git@7b335d027297b67abdf28f38cc7d5d42c9d810b5",
-    "binGraph @ https://github.com/CAPESandbox/binGraph/archive/refs/tags/4.0.tar.gz",
+    "binGraph @ https://api.gitproxy.dev/github.com/CAPESandbox/binGraph/archive/refs/tags/4.0.tar.gz",
     "psycopg[binary]>=3.2.4",
     "ruff>=0.7.2",
     "paramiko>=5.0.0",
