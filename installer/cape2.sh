@@ -1154,7 +1154,7 @@ function dependencies() {
     sudo locale-gen en_US.UTF-8
     sudo update-locale LANG=en_US.UTF-8
 
-    timedatectl set-timezone UTC
+    # timedatectl set-timezone UTC
     export LANGUAGE=en_US.UTF-8
     export LANG=en_US.UTF-8
     export LC_ALL=en_US.UTF-8
@@ -1230,7 +1230,7 @@ function dependencies() {
 
     sudo apt-get update 2>/dev/null
     sudo systemctl stop tor@default.service && sudo systemctl disable tor@default.service
-    sudo apt-get install -y tor deb.torproject.org-keyring libzstd1
+    sudo apt-get install -y tor libzstd1 || true
 
     sed -i 's/#RunAsDaemon 1/RunAsDaemon 1/g' /etc/tor/torrc
 
@@ -1269,22 +1269,22 @@ EOF
         echo "fs.file-max = 100000" >> /etc/sysctl.conf
     fi
     if ! grep -q -E '^net.ipv6.conf.all.disable_ipv6' /etc/sysctl.conf; then
-        echo "net.ipv6.conf.all.disable_ipv6 = 1" >> /etc/sysctl.conf
+        echo "net.ipv6.conf.all.disable_ipv6 = 0" >> /etc/sysctl.conf
     fi
     if ! grep -q -E '^net.ipv6.conf.default.disable_ipv6' /etc/sysctl.conf; then
-        echo "net.ipv6.conf.default.disable_ipv6 = 1" >> /etc/sysctl.conf
+        echo "net.ipv6.conf.default.disable_ipv6 = 0" >> /etc/sysctl.conf
     fi
     if ! grep -q -E '^net.ipv6.conf.lo.disable_ipv6' /etc/sysctl.conf; then
         echo "net.ipv6.conf.lo.disable_ipv6 = 0" >> /etc/sysctl.conf
     fi
     if ! grep -q -E '^net.bridge.bridge-nf-call-ip6tables' /etc/sysctl.conf; then
-        echo "net.bridge.bridge-nf-call-ip6tables = 0" >> /etc/sysctl.conf
+        echo "net.bridge.bridge-nf-call-ip6tables = 1" >> /etc/sysctl.conf
     fi
     if ! grep -q -E '^net.bridge.bridge-nf-call-iptables' /etc/sysctl.conf; then
-        echo "net.bridge.bridge-nf-call-iptables = 0" >> /etc/sysctl.conf
+        echo "net.bridge.bridge-nf-call-iptables = 1" >> /etc/sysctl.conf
     fi
     if ! grep -q -E '^net.bridge.bridge-nf-call-arptables' /etc/sysctl.conf; then
-        echo "net.bridge.bridge-nf-call-arptables = 0" >> /etc/sysctl.conf
+        echo "net.bridge.bridge-nf-call-arptables = 1" >> /etc/sysctl.conf
     fi
 
     # enable packet forwarding for IPv4

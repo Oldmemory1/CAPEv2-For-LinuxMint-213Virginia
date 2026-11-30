@@ -73,6 +73,11 @@ VM_NETWORK_RANGE="192.168.1"
 DNS_PRIMARY="8.8.8.8"
 DNS_SECONDARY="8.8.4.4"
 
+# Mint compatibility: source the cape2.sh shim (virginia -> jammy); requires CWD=/opt/CAPEv2.
+if [ -f "./cape-config.sh" ]; then
+    . ./cape-config.sh
+fi
+
 systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 
 #replace all occurances of CPU's in qemu with our fake one
@@ -491,7 +496,7 @@ EOH
     tar xf libvirt-$libvirt_version.tar.xz
     cd libvirt-$libvirt_version || return
     if [ "$OS" = "Linux" ]; then
-        aptitude install -f plocate iptables python3-dev unzip numad libglib2.0-dev libsdl1.2-dev lvm2 python3-pip ebtables libosinfo-1.0-dev libnl-3-dev libnl-route-3-dev libyajl-dev xsltproc libdevmapper-dev libpciaccess-dev dnsmasq dmidecode librbd-dev libtirpc-dev -y 2>/dev/null
+        aptitude install -f plocate iptables python3-dev unzip numad libglib2.0-dev libsdl1.2-dev lvm2 python3-pip ebtables libosinfo-1.0-dev libnl-3-dev libnl-route-3-dev libyajl-dev xsltproc libdevmapper-dev libpciaccess-dev dnsmasq-base dmidecode librbd-dev libtirpc-dev -y 2>/dev/null
 
         # see https://github.com/doomedraven/Tools/issues/100
         install_apparmor
