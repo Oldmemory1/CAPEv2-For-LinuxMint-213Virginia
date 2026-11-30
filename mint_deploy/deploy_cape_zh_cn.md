@@ -200,13 +200,13 @@ sudo chown -R <user>:<user> /opt/CAPEv2
 ls -ld /opt/CAPEv2
 ```
 
-**源码归档版本（迁移前先确认）**：`/home/<user>/cape_deployment/CAPEv2` 的 `master` 是 `db4071979`，已推送到本项目的 Mint 下游仓库：
+**源码归档版本（迁移前先确认）**：`/home/<user>/cape_deployment/CAPEv2` 的 `master` 基于 `db4071979`（Mint 补丁与镜像锁），其后还有 `mint_deploy/` 文档提交；已推送到本项目的 Mint 下游仓库：
 
 ```text
 https://github.com/Oldmemory1/CAPEv2-For-LinuxMint-213Virginia.git
 ```
 
-该提交包含两个本地提交：`e02bcaffd`（镜像版 `pyproject.toml`/`uv.lock`）和 `db4071979`（`cape2.sh`/`kvm-qemu.sh` 的 Mint 补丁 + 纳入版本管理的 `cape-config.sh`）。用 `cp -a` 复制整个目录会连同这些文件一起带走；新机器也可以直接 `git clone` 这个下游仓库（而不是上游 `kevoreilly/CAPEv2`）。如果新机器重新 clone 上游，则拿不到镜像锁和 Mint 补丁，必须按 §3.2/§3.3/§3.4 重新打 shim 与安装器补丁，并按 §5.1 重新生成镜像版 `pyproject.toml`/`uv.lock`。
+该分支包含三个本地提交（最后一个只增加 `mint_deploy/` 文档）：`e02bcaffd`（镜像版 `pyproject.toml`/`uv.lock`）和 `db4071979`（`cape2.sh`/`kvm-qemu.sh` 的 Mint 补丁 + 纳入版本管理的 `cape-config.sh`）。用 `cp -a` 复制整个目录会连同这些文件一起带走；新机器也可以直接 `git clone` 这个下游仓库（而不是上游 `kevoreilly/CAPEv2`）。如果新机器重新 clone 上游，则拿不到镜像锁和 Mint 补丁，必须按 §3.2/§3.3/§3.4 重新打 shim 与安装器补丁，并按 §5.1 重新生成镜像版 `pyproject.toml`/`uv.lock`。
 
 > 迁移时把命令里的 `<user>` 换成新机器实际用户名（仅用于复制/预置文件）；`cape2.sh` 内部固定使用 `cape` 用户（`USER="cape"`），安装时会创建该用户并把 `/opt/CAPEv2` chown 给 `cape`。运行环境 `/opt/CAPEv2` 本机仍是旧 HEAD `76ea2a63c`（2026-11-28，带旧 yara-python 补丁），不能拿它判断归档源码的行为；版本分界见 §5.3。
 
@@ -2062,7 +2062,7 @@ sudo apt install -y aptitude software-properties-common curl wget git jq unzip t
 
 | 资产 | 说明 |
 |---|---|
-| `CAPEv2/` | 源码归档。`master` = `db4071979`（含上游 `ed6d682e0`/#3524、镜像版 `pyproject.toml`/`uv.lock`，以及 `cape2.sh`/`kvm-qemu.sh` 的 Mint 补丁和已纳入版本管理的 `cape-config.sh`）；已推送到 `https://github.com/Oldmemory1/CAPEv2-For-LinuxMint-213Virginia.git`。建议连同 `.git` 一起复制，保留提交历史 |
+| `CAPEv2/` | 源码归档。`master` 基于 `db4071979`（含上游 `ed6d682e0`/#3524、镜像版 `pyproject.toml`/`uv.lock`，以及 `cape2.sh`/`kvm-qemu.sh` 的 Mint 补丁和已纳入版本管理的 `cape-config.sh`）；已推送到 `https://github.com/Oldmemory1/CAPEv2-For-LinuxMint-213Virginia.git`。建议连同 `.git` 一起复制，保留提交历史 |
 | `deploy_cape.md` | 本手册（含本附录） |
 | `cape-config.sh` | 项目根归档副本（可选，便于核对；权威副本在 `CAPEv2/cape-config.sh`） |
 | `daily_maintenance/` | 启停、体检（`check_ready.py`）、清理（`clean_results.py`）等脚本 |
